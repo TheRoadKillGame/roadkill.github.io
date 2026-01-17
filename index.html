@@ -5,42 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roadkill – Horror Survival Game</title>
   <style>
+    /* --- Global --- */
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(circle at top, #0f172a, #020617);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #020617;
       color: #e5e7eb;
+      scroll-behavior: smooth;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- Header --- */
     header {
-      background: rgba(2, 6, 23, 0.9);
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(2,6,23,0.85);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.6);
     }
 
     header h1 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: 1px;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #f87171;
     }
 
     nav a {
-      color: #e5e7eb;
-      text-decoration: none;
-      margin-left: 20px;
+      margin-left: 25px;
       font-weight: bold;
+      color: #e5e7eb;
+      transition: color 0.3s;
     }
 
     nav a:hover {
       color: #ef4444;
     }
 
+    /* --- Hero Section --- */
     .hero {
+      position: relative;
       min-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -48,41 +59,60 @@
       align-items: center;
       text-align: center;
       padding: 40px;
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
-        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') center/cover no-repeat;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)),
+                  url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1600280704696-1cfcf244f4f6?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      opacity: 0.15;
+      filter: blur(3px);
     }
 
     .hero h2 {
-      font-size: 56px;
-      margin-bottom: 10px;
+      position: relative;
+      font-size: clamp(32px, 6vw, 64px);
       color: #f8fafc;
-      text-shadow: 0 0 20px rgba(0,0,0,0.7);
+      text-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 40px rgba(239,68,68,0.6);
+      margin-bottom: 15px;
     }
 
     .hero p {
+      position: relative;
       max-width: 650px;
       font-size: 18px;
       line-height: 1.6;
-      color: #e2e8f0;
+      color: #cbd5f5;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
     }
 
     .btn {
+      position: relative;
       margin-top: 25px;
       padding: 14px 36px;
       background: #ef4444;
       color: #020617;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 16px;
-      cursor: pointer;
       font-weight: bold;
-      box-shadow: 0 0 25px rgba(239, 68, 68, 0.5);
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(239,68,68,0.7);
+      transition: all 0.3s ease;
+      z-index: 1;
     }
 
     .btn:hover {
       background: #dc2626;
+      box-shadow: 0 0 50px rgba(220,38,38,0.8);
+      transform: translateY(-3px);
     }
 
+    /* --- Section Titles --- */
     section {
       padding: 80px 40px;
       max-width: 1100px;
@@ -93,8 +123,11 @@
       font-size: 36px;
       margin-bottom: 20px;
       text-align: center;
+      color: #f87171;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
     }
 
+    /* --- Features --- */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -105,13 +138,20 @@
     .card {
       background: #020617;
       padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(239,68,68,0.5);
     }
 
     .card h3 {
       margin-top: 0;
       color: #f87171;
+      text-shadow: 0 0 8px rgba(239,68,68,0.6);
     }
 
     .card p {
@@ -119,6 +159,7 @@
       line-height: 1.5;
     }
 
+    /* --- Download Section --- */
     .download {
       text-align: center;
     }
@@ -127,12 +168,29 @@
       margin: 10px;
     }
 
+    /* --- Footer --- */
     footer {
       background: #020617;
       text-align: center;
       padding: 20px;
       font-size: 14px;
       color: #94a3b8;
+      border-top: 1px solid #111827;
+    }
+
+    /* --- Subtle Fog Animation --- */
+    @keyframes fogMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(50px); }
+      100% { transform: translateX(0); }
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.6) 100%);
+      animation: fogMove 60s linear infinite;
     }
   </style>
 </head>
@@ -177,7 +235,7 @@
     <h2 class="section-title">Play the Game</h2>
     <p>Available soon for Windows PC</p>
     <button class="btn">Download Demo</button>
-    </section>
+  </section>
 
   <footer>
     © 2026 Roadkill Game. All rights reserved.
