@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadkill – Horror Survival Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e5e7eb;
+    }
+
+    header {
+      background: rgba(2, 6, 23, 0.9);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ef4444;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') center/cover no-repeat;
+    }
+
+    .hero h2 {
+      font-size: 56px;
+      margin-bottom: 10px;
+      color: #f8fafc;
+      text-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 14px 36px;
+      background: #ef4444;
+      color: #020617;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn:hover {
+      background: #dc2626;
+    }
+
+    section {
+      padding: 80px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #020617;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #f87171;
+    }
+
+    .card p {
+      color: #cbd5f5;
+      line-height: 1.5;
+    }
+
+    .download {
+      text-align: center;
+    }
+
+    .download .btn {
+      margin: 10px;
+    }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ROADKILL</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Survive the Night</h2>
+    <p>
+      Roadkill is a first-person survival horror experience where a devastating car crash strands you in a pitch dark forest, only for you to uncover a zombie outbreak as the infected begin to hunt you.
+    </p>
+    <button class="btn">Watch Trailer</button>
+  </section>
+
+  <section id="features">
+    <h2 class="section-title">Game Features</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Atmospheric Horror</h3>
+        <p>Dynamic lighting, fog, and sound design that keep you on edge.</p>
+      </div>
+      <div class="card">
+        <h3>Exploration-Based</h3>
+        <p>Search abandoned roads, forests, and buildings for clues.</p>
+      </div>
+      <div class="card">
+        <h3>Minimal UI</h3>
+        <p>No hand-holding. Just you, the dark, and your instincts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <h2 class="section-title">Play the Game</h2>
+    <p>Available soon for Windows PC</p>
+    <button class="btn">Download Demo</button>
+    </section>
+
+  <footer>
+    © 2026 Roadkill Game. All rights reserved.
+  </footer>
+
+</body>
+</html>
