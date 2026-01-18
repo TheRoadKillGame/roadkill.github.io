@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roadkill – Horror Survival Game</title>
+
   <style>
     /* --- Global --- */
     body {
@@ -60,21 +61,19 @@
       text-align: center;
       padding: 40px;
       background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.95)),
-                  url('bgmroad.png') center/cover no-repeat;
+                  url('bgmroad.png') center / cover no-repeat;
       overflow: hidden;
     }
 
-    /* Fog overlay */
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: url('bgmroad.png') center/cover no-repeat;
+      background: url('bgmroad.png') center / cover no-repeat;
       opacity: 0.15;
       filter: blur(3px);
     }
 
-    /* Subtle fog animation */
     @keyframes fogMove {
       0% { transform: translateX(0); }
       50% { transform: translateX(50px); }
@@ -93,7 +92,8 @@
       position: relative;
       font-size: clamp(32px, 6vw, 64px);
       color: #f8fafc;
-      text-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 40px rgba(239,68,68,0.6);
+      text-shadow: 0 0 20px rgba(0,0,0,0.8),
+                   0 0 40px rgba(239,68,68,0.6);
       margin-bottom: 15px;
     }
 
@@ -107,21 +107,17 @@
     }
 
     .btn {
-      position: relative;
       display: inline-block;
       margin-top: 25px;
       padding: 14px 36px;
       background: #ef4444;
       color: #020617;
-      border: none;
       border-radius: 12px;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 0 30px rgba(239,68,68,0.7);
       transition: all 0.3s ease;
-      z-index: 1;
-      text-align: center;
     }
 
     .btn:hover {
@@ -130,7 +126,7 @@
       transform: translateY(-3px);
     }
 
-    /* --- Section Titles --- */
+    /* --- Sections --- */
     section {
       padding: 80px 40px;
       max-width: 1100px;
@@ -139,10 +135,9 @@
 
     .section-title {
       font-size: 36px;
-      margin-bottom: 20px;
       text-align: center;
       color: #f87171;
-      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
     }
 
     /* --- Features --- */
@@ -158,7 +153,7 @@
       padding: 25px;
       border-radius: 16px;
       box-shadow: 0 10px 40px rgba(0,0,0,0.7);
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: 0.3s;
     }
 
     .card:hover {
@@ -167,42 +162,32 @@
     }
 
     .card h3 {
-      margin-top: 0;
       color: #f87171;
-      text-shadow: 0 0 8px rgba(239,68,68,0.6);
     }
 
     .card p {
       color: #cbd5f5;
-      line-height: 1.5;
     }
 
-    /* --- Download Section --- */
+    /* --- Download --- */
     .download {
       text-align: center;
     }
 
-    .download .btn {
-      margin: 10px;
-    }
-
     /* --- Footer --- */
     footer {
-      background: #020617;
       text-align: center;
       padding: 20px;
-      font-size: 14px;
       color: #94a3b8;
       border-top: 1px solid #111827;
     }
 
-    /* --- Responsive --- */
     @media (max-width: 600px) {
       section { padding: 40px 20px; }
-      nav a { margin-left: 15px; }
     }
   </style>
 </head>
+
 <body>
 
   <header>
@@ -217,7 +202,8 @@
   <section class="hero" id="home">
     <h2>Survive the Night</h2>
     <p>
-      Roadkill is a first-person survival horror experience where a devastating car crash strands you in a pitch dark forest, only for you to uncover a zombie outbreak as the infected begin to hunt you.
+      Roadkill is a first-person survival horror experience where a devastating car crash
+      strands you in a pitch dark forest, only to uncover a zombie outbreak.
     </p>
     <button class="btn">Watch Trailer</button>
   </section>
@@ -227,23 +213,31 @@
     <div class="features">
       <div class="card">
         <h3>Atmospheric Horror</h3>
-        <p>Dynamic lighting, fog, and sound design that keep you on edge.</p>
+        <p>Dynamic lighting, fog, and sound design.</p>
       </div>
       <div class="card">
         <h3>Exploration-Based</h3>
-        <p>Search abandoned roads, forests, and buildings for clues.</p>
+        <p>Search abandoned roads and forests.</p>
       </div>
       <div class="card">
         <h3>Minimal UI</h3>
-        <p>No hand-holding. Just you, the dark, and your instincts.</p>
+        <p>No hand-holding. Pure survival.</p>
       </div>
     </div>
   </section>
 
+  <!-- ✅ GITHUB RELEASE DOWNLOAD -->
   <section id="download" class="download">
     <h2 class="section-title">Play the Game</h2>
-    <p>Available soon for Windows PC</p>
-    <a href="RoadkillDemo.zip" download class="btn">Download Demo</a>
+    <p>Available now for Windows PC</p>
+
+    <a
+      href="https://github.com/TheRoadKillGame/TheRoadKillGame.github.io/releases/download/TheRoadKillGame/RoadkillDemo.zip"
+      class="btn"
+      download
+    >
+      Download Demo
+    </a>
   </section>
 
   <footer>
